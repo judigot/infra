@@ -18,3 +18,12 @@ module "record" {
   ipv4_address = var.ipv4_address
   ttl          = var.ttl
 }
+
+module "www" {
+  source = "../../../modules/aws/dns-canonical-cname"
+
+  zone_id     = data.aws_route53_zone.this.zone_id
+  record_name = "www.${var.domain_name}."
+  target      = "${var.domain_name}."
+  ttl         = var.ttl
+}
