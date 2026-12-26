@@ -11,11 +11,15 @@ workspace was initialized with signed Terraform 1.17.3 and AWS provider
 5.100.0. The exact apex-only saved plan shows one proposed A record
 `judigot.com.` -> `3.15.222.6` TTL 300, zero updates and zero deletes.
 The existing apex NS/SOA and authoritative delegation were read and verified.
-**This source checkpoint does not record an apply or authorize a fresh apply.**
-The operator must verify the intended application build and Nginx virtual
-host before the owner approves applying that exact saved plan.
+After the intended JARVIS build and separate HTTP virtual host were verified,
+the owner authorized the exact saved plan. Terraform revalidated its digest
+and applied one creation, zero changes and zero destroys. Route 53 readback,
+all four authoritative nameservers and Cloudflare and Google public resolvers
+confirmed the apex A record at TTL 300. Desktop DNS and apex NS/SOA remained
+unchanged; the separate EC2 apex state contains exactly one managed resource.
+**This source checkpoint does not authorize a fresh apply.**
 
-If the isolated EC2 root later applies the record, it owns it at
+The isolated EC2 root owns the applied record at
 `aws_route53_record.apex`. This modular blueprint references
 `module.record.aws_route53_record.this`. Do not establish a duplicate state
 owner. The desktop DNS record is already transferred to its separate Termux
