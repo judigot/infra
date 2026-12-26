@@ -1,0 +1,11 @@
+region       = "us-east-2"
+domain_name  = "judigot.com"
+ipv4_address = "3.15.222.6"
+ttl          = 300
+
+expected_name_servers = [
+  "ns-304.awsdns-38.com",
+  "ns-927.awsdns-51.net",
+  "ns-1058.awsdns-04.org",
+  "ns-1734.awsdns-24.co.uk",
+]
