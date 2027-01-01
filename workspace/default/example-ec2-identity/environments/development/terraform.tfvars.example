@@ -1,0 +1,14 @@
+region         = "us-east-1"
+aws_account_id = "123456789012"
+name           = "example-ec2-identity"
+description    = "EC2 workload identity for a scoped external provider; no AWS service permissions"
+
+role_tags = {
+  Project   = "example"
+  Purpose   = "external-workload-identity"
+  ManagedBy = "Terraform"
+}
+profile_tags = {
+  Project   = "example"
+  ManagedBy = "Terraform"
+}
